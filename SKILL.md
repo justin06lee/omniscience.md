@@ -109,11 +109,12 @@ Pushing is a normal part of finishing work — it needs no explicit instruction.
 
 A checkout can hold only one branch at a time — so when multiple agents (or parallel tasks) need to work simultaneously, use **git worktrees**, never separate clones and never two agents in one directory.
 
-- One worktree + one branch per parallel workstream, created as sibling directories outside the repo root so they don't pollute each other's `git status`:
+- One worktree + one branch per parallel workstream, created INSIDE the repo under `.worktrees/<slug>` — never as sibling directories next to the repo (that litters the parent folder with `<repo>-chain`, `<repo>-wt` and the like). Keep `.worktrees/` out of `git status` with a local exclude, never a committed `.gitignore` change:
 
   ```bash
-  git worktree add ../<repo>-wt/feat-auth -b feat/auth
-  git worktree add ../<repo>-wt/feat-search -b feat/search
+  grep -qx '.worktrees/' .git/info/exclude || echo '.worktrees/' >> .git/info/exclude
+  git worktree add .worktrees/feat-auth -b feat/auth
+  git worktree add .worktrees/feat-search -b feat/search
   ```
 
 - When spawning subagents via the Agent tool, prefer its built-in `isolation: "worktree"` option — it creates and cleans up the worktree automatically.

@@ -59,7 +59,7 @@ Installs as the `omniscience` skill (`/omniscience` in Claude Code). It also tri
 - **Conventional Commits v1.0.0** — `feat` → SemVer MINOR, `fix` → PATCH, `BREAKING CHANGE`/`!` → MAJOR; imperative ≤50-char subjects, 72-char-wrapped "why" bodies, staged-diff review before every message.
 - **Trunk-based branching** — short-lived typed branches (`feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `experiment/`), `--no-ff` merges to keep topology visible, immediate cleanup.
 - **Annotated tags only** for anything meaningful (tagger, date, message — lightweight tags are throwaway bookmarks).
-- **Worktree-per-agent parallelism** — sibling directories outside the repo root, shared object database, per-worktree index; `git worktree remove` + `prune` after every merge.
+- **Worktree-per-agent parallelism** — one directory per worktree under the repo's own `.worktrees/` (locally excluded), never loose siblings beside the repo, shared object database, per-worktree index; `git worktree remove` + `prune` after every merge.
 - **Session hygiene** — a fresh repo, `.gitignore`, and initial commit whenever none exists; secrets never committed; pre-existing dirty state checkpointed so the baseline is clean.
 - **Visibility** — every operation reported; `git log --oneline --graph --decorate`, `git status --short --branch`, tag and worktree listings on demand; an end-of-task checklist verifies nothing was left untracked, untagged, or force-deleted.
 
